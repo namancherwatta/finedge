@@ -1,5 +1,6 @@
 import express from "express"
 import userRoute from "./routes/userRoute.js"
+import transactRoute from "./routes/transactionRoute.js"
 import dotenv from "dotenv"
 import mongoose from "mongoose"
 dotenv.config()
@@ -9,6 +10,7 @@ app.use(express.json())
 
 
 app.use("/api/v1/user",userRoute)
+app.use("/api/v1/transact",transactRoute)
 app.get("/health",(req,res)=>{
     res.status(200).json({message:"App Service running"})
 })

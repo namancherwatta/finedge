@@ -14,8 +14,7 @@ const transactionSchema = new mongoose.Schema({
     type:{
         type: String,
         required:true,
-        enum:["credit","debit"],
-        default:"debit"
+        enum:["credit","debit"]
     },
     category: {
         type: String,
