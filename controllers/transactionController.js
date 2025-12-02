@@ -1,4 +1,4 @@
-import { getTransaction,addTransaction,updateTrasaction,deleteTransaction } from "../services/transactionService.js";
+import { getTransaction,addTransaction,updateTrasaction,deleteTransaction, getAllTransaction } from "../services/transactionService.js";
 
 const newTransaction=async(req,res)=>{
     const {user,amount,type,category,date}=req.body
@@ -24,6 +24,16 @@ const getaTransaction =async(req,res)=>{
     }
     res.status(200).json(result)
 }
+
+const getallTransaction =async(req,res)=>{
+     //console.log("Hi from controller")
+    const result =await getAllTransaction()
+    if(result.error){
+        return res.status(400).json({error:result.error})
+    }
+    res.status(200).json(result)
+}
+
 
 const changeTransaction = async(req,res)=>{
     const {id} =req.params
@@ -56,4 +66,4 @@ const removeTransaction =async(req,res)=>{
     res.status(200).json({message:`${result.Transactionid} Transaction ID removed`})
 }
 
-export {newTransaction,removeTransaction,getaTransaction,changeTransaction}
+export {newTransaction,removeTransaction,getaTransaction,changeTransaction,getallTransaction}

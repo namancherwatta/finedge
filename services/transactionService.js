@@ -33,6 +33,20 @@ async  function getTransaction(id){
     }
 }
 
+async  function getAllTransaction(){
+    try {
+        //console.log("Hi from Service")
+        const dbtransact =await transaction.find()
+        console.log(dbtransact)
+        if(!dbtransact){
+            return {"error":"Transactions not found"}
+        }
+        return dbtransact 
+    } catch (error) {
+        return {"error":error}
+    }
+}
+
 async function deleteTransaction(id) {
     try {
         const dbtransact =await transaction.findByIdAndDelete(id)
@@ -46,4 +60,4 @@ async function deleteTransaction(id) {
     
 }
 
-export {addTransaction,deleteTransaction,updateTrasaction,getTransaction}
+export {addTransaction,deleteTransaction,updateTrasaction,getTransaction,getAllTransaction}
