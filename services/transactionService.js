@@ -1,62 +1,59 @@
 import transaction from "../models/transactionModel.js";
-
+import mongoose from "mongoose";
 async function addTransaction(atransact){
-    try {
+  
        const dbtransact=await transaction.create(atransact)
        return {Transactionid:dbtransact._id,Amount:dbtransact.amount,Type:dbtransact.type} 
-    } catch (error) {
-          return {"error":error}
-    }
+    
 }
 
 async function updateTrasaction(id,uptransact) {
-    try {
-        const dbtransact =await transaction.findByIdAndUpdate(id,uptransact,{new:true})
-        if(!dbtransact){
-            return {"error":"Transaction not found"}
-        }
-        return dbtransact
-    } catch (error) {
-        return {"error":error}
-    }
+if (!mongoose.Types.ObjectId.isValid(id)) {
+    const err = new Error("Invalid transaction id");
+    err.statusCode = 400;
+    throw err;
+  }
+const dbtransact = await transaction.findByIdAndUpdate(id, uptransact, { new: true });
+  if (!dbtransact) {
+    const err = new Error("Transaction not found");
+    err.statusCode = 404;
+    throw err;
+  }
+  return dbtransact;
 }
 
 async  function getTransaction(id){
-    try {
-        const dbtransact =await transaction.findById(id)
-        if(!dbtransact){
-            return {"error":"Transaction not found"}
-        }
-        return {Transactionid:dbtransact._id,Amount:dbtransact.amount,Type:dbtransact.type} 
-    } catch (error) {
-        return {"error":error}
-    }
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+    const err = new Error("Invalid transaction id");
+    err.statusCode = 400;
+    throw err;
+  }
+  const dbtransact = await transaction.findById(id);
+  if (!dbtransact) {
+    const err = new Error("Transaction not found");
+    err.statusCode = 404;
+    throw err;
+  }
+  return dbtransact;
 }
 
 async  function getAllTransaction(){
-    try {
-        //console.log("Hi from Service")
-        const dbtransact =await transaction.find()
-        console.log(dbtransact)
-        if(!dbtransact){
-            return {"error":"Transactions not found"}
-        }
-        return dbtransact 
-    } catch (error) {
-        return {"error":error}
-    }
+     return await transaction.find();
 }
 
 async function deleteTransaction(id) {
-    try {
-        const dbtransact =await transaction.findByIdAndDelete(id)
-        if(!dbtransact){
-            return {"error":"Transaction not found"}
-        }
-        return {Transactionid:dbtransact._id,Amount:dbtransact.amount,Type:dbtransact.type} 
-    } catch (error) {
-        return {"error":error}
-    }
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+    const err = new Error("Invalid transaction id");
+    err.statusCode = 400;
+    throw err;
+  }
+  const dbtransact = await transaction.findByIdAndDelete(id);
+  if (!dbtransact) {
+    const err = new Error("Transaction not found");
+    err.statusCode = 404;
+    throw err;
+  }
+  return dbtransact;
     
 }
 
