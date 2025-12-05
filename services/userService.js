@@ -25,7 +25,7 @@ async function UserLogin(auser) {
         if(!res){
             return {"error":"Wrong password"}
         }
-        const jwt_token=jwt.sign({name:dbUser.name,email:dbUser.email},process.env.jwt_key,{expiresIn:"1hr"})
+        const jwt_token=jwt.sign({name:dbUser.name,email:dbUser.email, id: dbUser._id},process.env.jwt_key,{expiresIn:"1hr"})
         return jwt_token 
     } catch (error) {
         return {"error": error}

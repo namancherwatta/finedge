@@ -16,7 +16,8 @@ const getaTransaction = async (req, res) => {
 };
 
 const getallTransaction = async (req, res) => {
-  const result = await transactionService.getAllTransaction();
+  const user_id= req.user.id
+  const result = await transactionService.getAllTransaction(user_id);
   return res.status(200).json(result);
 };
 
@@ -36,10 +37,30 @@ const removeTransaction = async (req, res) => {
   return res.status(200).json({ message: `${deleted._id} Transaction ID removed` });
 };
 
+
+async function getSummary(req, res, next) {
+    try {
+        const userId = req.user.id; 
+        
+        const { category, startDate, endDate,year } = req.query;
+    
+        const result = await transactionService.getAnalytics(userId, {
+            category,
+            startDate,
+            endDate,year
+        });
+
+        res.status(200).json(result);
+    } catch (err) {
+        next(err);
+    }
+}
+
 export {
   newTransaction,
   getaTransaction,
   getallTransaction,
   changeTransaction,
   removeTransaction,
+  getSummary
 };
